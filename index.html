@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reto del Cronograma · Quiz de Gestión de Proyectos</title>
+<meta name="claude:search" content="Juego de cuestionario (quiz) sobre la gestión del cronograma en proyectos informáticos. El jugador responde 10 preguntas aleatorias de opción múltiple, recibe retroalimentación creativa tras cada respuesta y obtiene una calificación final con opción de reiniciar. Pensado para estudiantes, estilo trivia educativa con colores navy y verde de la UCI.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--navy:#1e3a5f;--navy-deep:#16293f;--green:#8bc53f;--green-deep:#5f9623;--ink:#1f2b3a;--mut:#5a6b7b;--soft:#eef3f9;--bg:#eceff4;--card:#ffffff;--wrong:#dd5757;--line:#dde4ec;--shadow:0 10px 30px rgba(22,41,63,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#f3f6fa,#e4e9f0);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{width:100%;max-width:680px}
+.shell{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy-deep));color:#fff;padding:22px 26px 20px;position:relative}
+.top::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:linear-gradient(90deg,var(--green),var(--green-deep))}
+.brand{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:4px}
+.title{font-size:23px;font-weight:800;margin:0}
+.sub{font-size:13px;color:#c6d3e2;margin-top:4px}
+.bar-row{display:flex;align-items:center;gap:14px;padding:16px 26px 0}
+.pbar{flex:1;height:9px;background:var(--line);border-radius:99px;overflow:hidden}
+.pfill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--green-deep));border-radius:99px;transition:width .4s ease}
+.chips{display:flex;gap:8px}
+.chip{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--soft);color:var(--navy)}
+.chip.score{background:#edf6e2;color:var(--green-deep)}
+.body{padding:20px 26px 26px}
+.qnum{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep);margin-bottom:8px}
+.qtext{font-size:19px;font-weight:700;color:var(--ink);margin:0 0 18px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:13px;background:#fbfcfe;font-size:15.5px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .08s;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--navy);background:#f5f8fc}
+.opt:active:not(:disabled){transform:scale(.995)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.opt.correct{border-color:var(--green-deep);background:#eef8e0}
+.opt.correct .key{background:var(--green-deep)}
+.opt.wrong{border-color:var(--wrong);background:#fdeeee}
+.opt.wrong .key{background:var(--wrong)}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;border-radius:13px;padding:15px 17px;background:var(--soft);border-left:5px solid var(--navy);display:none}
+.fb.show{display:block;animation:rise .25s ease}
+.fb.good{border-left-color:var(--green-deep);background:#eff8e3}
+.fb.bad{border-left-color:var(--wrong);background:#fcecec}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fb-h{font-weight:800;font-size:15px;margin-bottom:5px}
+.fb-h.good{color:var(--green-deep)}.fb-h.bad{color:var(--wrong)}
+.fb-x{font-size:14px;color:#33465a;text-align:justify}
+.foot{margin-top:20px;display:flex;justify-content:flex-end}
+.btn{appearance:none;border:0;font-family:inherit;font-weight:700;font-size:15px;padding:13px 26px;border-radius:12px;cursor:pointer;background:var(--navy);color:#fff;transition:background .15s,transform .08s}
+.btn:hover{background:var(--navy-deep)}.btn:active{transform:scale(.98)}
+.btn.green{background:var(--green-deep)}.btn.green:hover{background:#507e1d}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--line)}
+.btn[hidden]{display:none}
+/* resultado */
+.result{text-align:center;padding:12px 10px 8px}
+.ring{width:160px;height:160px;margin:6px auto 14px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .big{font-size:40px;font-weight:800;color:var(--navy);line-height:1}
+.ring .den{font-size:14px;color:var(--mut);margin-top:3px}
+.r-pct{font-size:15px;font-weight:700;color:var(--green-deep);margin-bottom:6px}
+.r-msg{font-size:17px;font-weight:700;color:var(--ink);max-width:460px;margin:0 auto 6px}
+.r-sub{font-size:14px;color:var(--mut);margin-bottom:22px}
+.r-foot{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.credit{text-align:center;font-size:12px;color:#8495a6;margin-top:16px}
+</style>
+
+<div class="wrap">
+  <div class="shell">
+    <div class="top">
+      <div class="brand">Gestión de Proyectos Informáticos · UCI</div>
+      <h1 class="title">⏱️ Reto del Cronograma</h1>
+      <div class="sub">Pon a prueba lo que sabes sobre la gestión del tiempo en un proyecto.</div>
+    </div>
+
+    <div id="game">
+      <div class="bar-row">
+        <div class="pbar"><div class="pfill" id="pfill"></div></div>
+        <div class="chips">
+          <span class="chip" id="counter">1 / 10</span>
+          <span class="chip score" id="scoreChip">★ 0</span>
+        </div>
+      </div>
+      <div class="body">
+        <div class="qnum" id="qnum">Pregunta 1</div>
+        <h2 class="qtext" id="qtext">—</h2>
+        <div class="opts" id="opts"></div>
+        <div class="fb" id="fb">
+          <div class="fb-h" id="fbh"></div>
+          <div class="fb-x" id="fbx"></div>
+        </div>
+        <div class="foot">
+          <button class="btn" id="next" hidden>Siguiente →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="body" id="resultScreen" hidden>
+      <div class="result">
+        <div class="ring">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="70" fill="none" stroke="#e3e9f0" stroke-width="14"/>
+            <circle id="ringFill" cx="80" cy="80" r="70" fill="none" stroke="#5f9623" stroke-width="14" stroke-linecap="round" stroke-dasharray="439.8" stroke-dashoffset="439.8"/>
+          </svg>
+          <div class="num"><span class="big" id="rScore">0</span><span class="den" id="rDen">de 10</span></div>
+        </div>
+        <div class="r-pct" id="rPct">0 % de aciertos</div>
+        <div class="r-msg" id="rMsg">—</div>
+        <div class="r-sub" id="rSub">—</div>
+        <div class="r-foot">
+          <button class="btn green" id="again">🔄 Jugar de nuevo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="credit">Hecho para la clase de Gestión del Cronograma · Prof. Daniel Lantigua</div>
+</div>
+
+<script>
+const POOL = [
+ {q:"¿Qué es un proyecto?",o:["Un esfuerzo temporal que crea un producto, servicio o resultado único","Un trabajo rutinario que se repite todos los días","Un departamento permanente de la empresa","Una tarea sin fecha de inicio ni de fin"],c:0,
+  e:"Un proyecto es temporal (tiene inicio y fin) y produce algo único. Si fuera repetitivo y sin fin, sería una operación, no un proyecto."},
+ {q:"La triple restricción de un proyecto está formada por:",o:["Alcance, tiempo y costo","Personas, oficinas y computadoras","Inicio, desarrollo y cierre","Diseño, código y pruebas"],c:0,
+  e:"Alcance, tiempo y costo forman el triángulo: si mueves uno, afectas a los otros. Es la base de todas las decisiones del proyecto."},
+ {q:"¿Cuántas fases tiene un proyecto?",o:["5: inicio, planificación, ejecución, monitoreo y control, y cierre","3: inicio, desarrollo y fin","6, una por cada paso del cronograma","Las que decida el programador"],c:0,
+  e:"Son 5 fases. La gestión del cronograma vive dentro de la fase de Planificación."},
+ {q:"¿En qué fase se define la gestión del cronograma?",o:["Planificación","Ejecución","Cierre","Inicio"],c:0,
+  e:"En Planificación se define el alcance, el cronograma, el costo, los recursos y los riesgos. Se planifica antes de ejecutar."},
+ {q:"¿Cuántos pasos tiene la gestión del cronograma?",o:["6","3","5","10"],c:0,
+  e:"Son 6: planificar la gestión, definir las actividades, secuenciarlas, estimar su duración, desarrollar el cronograma y controlarlo."},
+ {q:"¿Qué paso va justo DESPUÉS de «Definir las actividades»?",o:["Secuenciar las actividades","Estimar la duración","Controlar el cronograma","Desarrollar el cronograma"],c:0,
+  e:"Primero defines las tareas, luego las ordenas (secuenciar). Recién después se estima cuánto dura cada una."},
+ {q:"¿Con qué se debe nombrar cada actividad?",o:["Con un verbo de acción (p. ej. «Programar el login»)","Con el nombre del responsable","Con un número de código","Con la fecha de entrega"],c:0,
+  e:"Cada actividad empieza por lo que hay que HACER: un verbo. «Diseñar la base de datos», no «base de datos»."},
+ {q:"¿Qué es la ruta crítica?",o:["La secuencia de actividades más larga, que marca la duración del proyecto","La tarea más difícil del proyecto","El camino más corto para terminar antes","La lista de riesgos más peligrosos"],c:0,
+  e:"Es el camino más largo de la red. Fija la duración mínima: si una de sus tareas se atrasa, se atrasa todo el proyecto."},
+ {q:"¿Por qué el proyecto dura lo que dura el camino MÁS LARGO?",o:["Porque donde se unen varios caminos hay que esperar a que todas las tareas previas terminen","Porque siempre se escoge la tarea más cara","Porque el jefe lo decide así","Porque las tareas nunca se hacen en paralelo"],c:0,
+  e:"Muchas tareas corren en paralelo. Donde se juntan (p. ej. «Integrar») se espera a la más lenta; ese «esperar al más lento» se acumula y da el camino más largo."},
+ {q:"Una tarea que está en la ruta crítica tiene una holgura de:",o:["Cero: no puede atrasarse sin atrasar el proyecto","Un día, siempre","La mitad de su duración","Infinita"],c:0,
+  e:"Holgura 0. Por eso son las tareas que más hay que vigilar: cada día perdido ahí es un día perdido del proyecto."},
+ {q:"Si una tarea de la ruta crítica se atrasa 3 días, el proyecto…",o:["Se atrasa 3 días","No se afecta","Se adelanta 3 días","Se atrasa solo 1 día"],c:0,
+  e:"En la ruta crítica el atraso se traslada 1 a 1 a la fecha final. Fuera de ella, si hay holgura suficiente, puede no afectar."},
+ {q:"La estimación por 3 valores (PERT) usa la fórmula:",o:["tE = (O + 4M + P) / 6","tE = (O + M + P) / 3","tE = O + M + P","tE = (O + P) / 2"],c:0,
+  e:"Pondera el valor más probable (M) por 4 y lo promedia con el optimista (O) y el pesimista (P). Ej.: (3 + 4×4 + 7)/6 ≈ 4 días."},
+ {q:"¿Qué herramienta representa el orden de las actividades?",o:["El diagrama de red o de precedencia","Un diagrama de pastel","Un organigrama","Una hoja de costos"],c:0,
+  e:"El diagrama de precedencia muestra qué va antes y qué después, y es la base para encontrar la ruta crítica."},
+ {q:"El paso «Controlar el cronograma» consiste en:",o:["Comparar el avance real con lo planificado y corregir las desviaciones","Volver a definir todas las actividades desde cero","Eliminar las tareas que no se hicieron","Entregar el proyecto sin revisarlo"],c:0,
+  e:"Controlar = medir lo real contra el plan. Si algo se desvió, sobre todo en la ruta crítica, se toman acciones correctivas."},
+ {q:"En el ejemplo de clase, la ruta crítica A→B→D→F→G→H suma 14 días. Eso significa que:",o:["El proyecto dura 14 días","Cada tarea dura 14 días","El proyecto se puede terminar en 11 días","Hay 14 actividades"],c:0,
+  e:"La duración de la ruta crítica ES la duración del proyecto: 14 días. Los demás caminos (13, 12, 11) terminan antes y esperan."}
+];
+const GOOD=["¡Exacto! 🎯","¡Clavado! ✅","¡Perfecto, así se gestiona! 🚀","¡Correcto! Vas como la ruta crítica… imparable 🟢","¡Muy bien! 💡","¡Eso es! Sin holgura para el error 😎"];
+const BAD=["¡Casi! Esa se atrasó un poquito ⏳","No del todo… revisa el cronograma 🔎","Ups, esa tarea tenía otra dependencia ❌","Se desvió del plan, pero se aprende 💪","No era esa; ajustamos y seguimos 🔧"];
+const N=10;
+let game=[],idx=0,score=0,answered=false;
+
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=msgs=>msgs[Math.floor(Math.random()*msgs.length)];
+
+function start(){
+  const chosen=shuffle(POOL).slice(0,N);
+  game=chosen.map(q=>{
+    const correctText=q.o[q.c];
+    const opts=shuffle(q.o);
+    return {q:q.q,opts,correct:opts.indexOf(correctText),e:q.e};
+  });
+  idx=0;score=0;
+  $('resultScreen').hidden=true;$('game').hidden=false;
+  render();
+}
+function render(){
+  answered=false;
+  const it=game[idx];
+  $('counter').textContent=`${idx+1} / ${N}`;
+  $('scoreChip').textContent=`★ ${score}`;
+  $('pfill').style.width=`${(idx/N)*100}%`;
+  $('qnum').textContent=`Pregunta ${idx+1}`;
+  $('qtext').textContent=it.q;
+  const keys=['A','B','C','D'];
+  const box=$('opts');box.innerHTML='';
+  it.opts.forEach((txt,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span class="key">${keys[i]}</span><span>${txt}</span>`;
+    b.onclick=()=>choose(i,b);
+    box.appendChild(b);
+  });
+  const fb=$('fb');fb.className='fb';
+  $('next').hidden=true;
+  $('next').textContent = idx===N-1 ? 'Ver resultado →' : 'Siguiente →';
+}
+function choose(i,btn){
+  if(answered)return;answered=true;
+  const it=game[idx];
+  const correct=i===it.correct;
+  if(correct)score++;
+  const buttons=[...$('opts').children];
+  buttons.forEach((b,bi)=>{
+    b.disabled=true;
+    if(bi===it.correct)b.classList.add('correct');
+    else if(bi===i)b.classList.add('wrong');
+  });
+  $('scoreChip').textContent=`★ ${score}`;
+  const fb=$('fb');
+  fb.className='fb show '+(correct?'good':'bad');
+  $('fbh').className='fb-h '+(correct?'good':'bad');
+  $('fbh').textContent=correct?pick(GOOD):pick(BAD);
+  $('fbx').textContent=(correct?'':'Respuesta correcta: '+it.opts[it.correct]+'. ')+it.e;
+  $('next').hidden=false;
+  $('next').focus();
+}
+$('next').onclick=()=>{
+  if(idx<N-1){idx++;render();}
+  else finish();
+};
+function finish(){
+  $('pfill').style.width='100%';
+  $('game').hidden=true;
+  const rs=$('resultScreen');rs.hidden=false;
+  const pct=Math.round(score/N*100);
+  $('rScore').textContent=score;$('rDen').textContent=`de ${N}`;
+  $('rPct').textContent=`${pct} % de aciertos`;
+  const circ=2*Math.PI*70;
+  const fillC=$('ringFill');
+  fillC.style.strokeDashoffset=circ*(1-score/N);
+  fillC.setAttribute('stroke', score>=6?'#5f9623':(score>=4?'#d6a12a':'#dd5757'));
+  let msg,sub;
+  if(score===10){msg="🏆 ¡Director de proyectos nivel PMBOK!";sub="Ruta crítica impecable: ni un día de holgura perdido.";}
+  else if(score>=8){msg="🌟 ¡Excelente! Dominas el cronograma.";sub="Te sabes los pasos y la ruta crítica al dedillo.";}
+  else if(score>=6){msg="👍 ¡Aprobado! Buen manejo del tema.";sub="Repasa la ruta crítica y la holgura para redondearlo.";}
+  else if(score>=4){msg="📈 Vas por buen camino, pero faltan ajustes.";sub="Revisa los 6 pasos y por qué manda el camino más largo.";}
+  else{msg="📚 El cronograma se atrasó… ¡a repasar!";sub="Vuelve a la clase, respira, y dale otra vuelta: se aprende.";}
+  $('rMsg').textContent=msg;$('rSub').textContent=sub;
+}
+$('again').onclick=start;
+start();
+</script>
+</body>
+</html>
